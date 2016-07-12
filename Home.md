@@ -1,7 +1,7 @@
 Welcome to the personTracking wiki!
 
 # Use cases of person tracking with SDK1
-The SDK Person Tracking algorithm tracks the body movement of a person in front of the camera, and provides the following set of information:</br>
+The SDK Person Tracking algorithm tracks the body movement of a person in front of the camera, and provides the following set of information:  
 * Body Movement: Tell where the body is in the camera field of view. 
 * Skeleton Joints: Retrieve the position of joints (and bones) that can be used to animate the body movement.
 * Face Recognition: Perform face recognition against a database of registered users.
@@ -12,23 +12,23 @@ The Person Tracking algorithm works with camera model R200 and SR300 only and is
 
 ## Skeleton joints
 Query the skeleton joints of body.
-### 1. could configure which area to track</br>
+### 1. could configure which area to track  
 https://software.intel.com/sites/landingpage/realsense/camera-sdk/v1.1/documentation/html/index.html?skeletonmode_skeletonjointsconfiguration_pxcpersontrackingconfiguration.html
  
-**AREA_UPPER_BODY**</br>
-Track all joints in the upper body.</br>
+**AREA_UPPER_BODY**  
+Track all joints in the upper body.  
  
-**AREA_UPPER_BODY_ROUGH**</br>
-Track four points in the upper body: head, left and right hands, and chest.</br>
+**AREA_UPPER_BODY_ROUGH**  
+Track four points in the upper body: head, left and right hands, and chest.  
  
-**AREA_FULL_BODY**</br>
-Reserved; Track all joints in the full body.</br>
+**AREA_FULL_BODY**  
+Reserved; Track all joints in the full body.    
  
-**AREA_FULL_BODY_ROUGH**</br>
-Reserved; Track four points in the full body: head, left and right hands, and chest.</br>
+**AREA_FULL_BODY_ROUGH**   
+Reserved; Track four points in the full body: head, left and right hands, and chest.   
 
-For each joint, it has a type:</br>
-https://software.intel.com/sites/landingpage/realsense/camera-sdk/v1.1/documentation/html/index.html?jointtype_personjoints_pxcpersontrackingdata.html</br>
+For each joint, it has a type:  
+https://software.intel.com/sites/landingpage/realsense/camera-sdk/v1.1/documentation/html/index.html?jointtype_personjoints_pxcpersontrackingdata.html   
 
 * JOINT_HEAD
 * JOINT_NECK
