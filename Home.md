@@ -1,12 +1,12 @@
 Welcome to the personTracking wiki!
 
 # Use cases of person tracking with SDK1
-The SDK Person Tracking algorithm tracks the body movement of a person in front of the camera, and provides the following set of information:
-Body Movement: Tell where the body is in the camera field of view. 
-Skeleton Joints: Retrieve the position of joints (and bones) that can be used to animate the body movement.
-Face Recognition: Perform face recognition against a database of registered users.
-Gesture Recognition: Recognize certain body/hand gestures.
-Expression Detection: Detect a set of facial expressions.
+The SDK Person Tracking algorithm tracks the body movement of a person in front of the camera, and provides the following set of information:</br>
+* Body Movement: Tell where the body is in the camera field of view. 
+* Skeleton Joints: Retrieve the position of joints (and bones) that can be used to animate the body movement.
+* Face Recognition: Perform face recognition against a database of registered users.
+* Gesture Recognition: Recognize certain body/hand gestures.
+* Expression Detection: Detect a set of facial expressions.
 
 The Person Tracking algorithm works with camera model R200 and SR300 only and is in the Preview quality.
 
@@ -14,80 +14,74 @@ The Person Tracking algorithm works with camera model R200 and SR300 only and is
 Query the skeleton joints of body.
 ### 1. could configure which area to track:
 https://software.intel.com/sites/landingpage/realsense/camera-sdk/v1.1/documentation/html/index.html?skeletonmode_skeletonjointsconfiguration_pxcpersontrackingconfiguration.html
-
-PXCPersonTrackingConfiguration::SkeletonJointsConfiguration::SkeletonMode
-
  
-AREA_UPPER_BODY
+**AREA_UPPER_BODY**
 Track all joints in the upper body.
  
-AREA_UPPER_BODY_ROUGH
+**AREA_UPPER_BODY_ROUGH**
 Track four points in the upper body: head, left and right hands, and chest.
  
-AREA_FULL_BODY
+**AREA_FULL_BODY**
 Reserved; Track all joints in the full body.
  
-AREA_FULL_BODY_ROUGH
+**AREA_FULL_BODY_ROUGH**
 Reserved; Track four points in the full body: head, left and right hands, and chest.
 
 For each joint, it has a type:
 https://software.intel.com/sites/landingpage/realsense/camera-sdk/v1.1/documentation/html/index.html?jointtype_personjoints_pxcpersontrackingdata.html
 
+* JOINT_HEAD
+* JOINT_NECK
+* JOINT_SHOULDER_LEFT        
+* JOINT_SHOULDER_RIGHT
+* JOINT_SPINE_BASE
+* JOINT_SPINE_MID
+* JOINT_SPINE_SHOULDER
+* JOINT_HIP_LEFT                        
+* JOINT_HIP_RIGHT
+* JOINT_WRIST_LEFT
+* JOINT_WRIST_RIGHT
+* JOINT_ELBOW_LEFT        
+* JOINT_ELBOW_RIGHT
+* JOINT_HAND_LEFT                        
+* JOINT_HAND_RIGHT                        
+* JOINT_HAND_TIP_LEFT
+* JOINT_HAND_TIP_RIGHT
+* JOINT_THUMB_LEFT        
+* JOINT_THUMB_RIGHT
+* JOINT_KNEE_LEFT                
+* JOINT_KNEE_RIGHT
+* JOINT_ANKLE_LEFT
+* JOINT_ANKLE_RIGHT
+* JOINT_FOOT_LEFT
+* JOINT_FOOT_RIGHT
 
-JOINT_HEAD
-JOINT_NECK
-JOINT_SHOULDER_LEFT        JOINT_SHOULDER_RIGHT
-JOINT_SPINE_BASE
-JOINT_SPINE_MID
-JOINT_SPINE_SHOULDER
-JOINT_HIP_LEFT                        JOINT_HIP_RIGHT
-The body trunk joints: head, neck, shoulder, spine and hip.
- 
-JOINT_WRIST_LEFT                        JOINT_WRIST_RIGHT
-JOINT_ELBOW_LEFT        JOINT_ELBOW_RIGHT
-The arm joints: wrist and elbow.
- 
-JOINT_HAND_LEFT                        JOINT_HAND_RIGHT                        JOINT_HAND_TIP_LEFT
-JOINT_HAND_TIP_RIGHT
-JOINT_THUMB_LEFT        JOINT_THUMB_RIGHT
-The hand joints: palm center, finger tip and thumb.
- 
-JOINT_KNEE_LEFT                JOINT_KNEE_RIGHT
-JOINT_ANKLE_LEFT
-JOINT_ANKLE_RIGHT
-JOINT_FOOT_LEFT
-JOINT_FOOT_RIGHT
-The foot joints: knee, ankle, and foot.
-
-2. can also configure maxed tracked person for skeleton joint tracking.
-3. each tracked joint point:
-
-
-struct SkeletonPoint {
-    JointType     jointType;
-    pxcI32        confidenceImage;
-    pxcI32        confidenceWorld;
-    PXCPoint3DF32 world; //camera coordinate
-    PXCPointF32   image;//color image coordinate
+### 2. can also configure maxed tracked person for skeleton joint tracking
+### 3. each tracked joint point
+`struct SkeletonPoint {
+    JointType     jointType;
+    pxcI32        confidenceImage;
+    pxcI32        confidenceWorld;
+    PXCPoint3DF32 world; //camera coordinate
+    PXCPointF32   image;//color image coordinate
 };
- 
-4. image coordinate, world coordinate
+` 
+### 4. image coordinate, world coordinate
 https://software.intel.com/sites/landingpage/realsense/camera-sdk/v1.1/documentation/html/index.html?doc_essential_coordinate_systems.html
 
-image coordinate:
+**image coordinate:**
 topleft (0,0), x ranges from 0 to width-1, unit is pixel, y ranges from 0 to height -1.
 
-camera coordinate/world coordinate:
-https://software.intel.com/sites/landingpage/realsense/camera-sdk/v1.1/documentation/html/index.html?doc_essential_coordinate_systems.html
+**camera coordinate/world coordinate:**
+https://software.intel.com/sites/landingpage/realsense/camera-sdk/v1.1/documentation/html/index.html?doc_essential_coordinate_systems.html<br>
 
+For rear facing cameras (the cameras face towards the scene), the default camera coordinate system is the **right handed system** as the X axis pointing to the right of the user, the Y axis up and the Z axis towards the user. The reference does not change with the camera mirror mode. The camera coordinates values are in meters, if not explicitly specified.</br>
+Note: the origin(0,0,0) is at the center of the depth camera. Unit is in meters.<br>
 
-For rear facing cameras (the cameras face towards the scene), the default camera coordinate system is the right handed system as the X axis pointing to the right of the user, the Y axis up and the Z axis towards the user. The reference does not change with the camera mirror mode. The camera coordinates values are in meters, if not explicitly specified.
-Note: the origin(0,0,0) is at the center of the depth camera. Unit is in meters.
-
-Depth, color, camera/world coordinate are different, use projection interface to transform between them. The color and depth image coordinate system is 
+Depth, color, camera/world coordinate are different, use projection interface to transform between them. The color and depth image coordinate system is:</br> 
 https://software.intel.com/sites/landingpage/realsense/camera-sdk/v1.1/documentation/html/index.html?member_functions_pxcprojection.html
 
- 25.3.2  body movement
+## body movement
 can track a specific person.
 Can detect: segmentation, 3d blob image(3d mask image), head pose, orientation,  2d bounding box,  unique id, center of mass.
  
