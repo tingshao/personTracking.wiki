@@ -59,13 +59,13 @@ https://software.intel.com/sites/landingpage/realsense/camera-sdk/v1.1/documenta
 ### 2. can also configure maxed tracked person for skeleton joint tracking
 ### 3. each tracked joint point
     
-struct SkeletonPoint {
-    JointType     jointType;
-    pxcI32        confidenceImage;
-    pxcI32        confidenceWorld;
-    PXCPoint3DF32 world; //camera coordinate
-    PXCPointF32   image;//color image coordinate
-};
+    struct SkeletonPoint {
+        JointType     jointType;
+        pxcI32        confidenceImage;
+        pxcI32        confidenceWorld;
+        PXCPoint3DF32 world; //camera coordinate
+        PXCPointF32   image;//color image coordinate
+    };
     
 ### 4. image coordinate, world coordinate
 https://software.intel.com/sites/landingpage/realsense/camera-sdk/v1.1/documentation/html/index.html?doc_essential_coordinate_systems.html</br>
