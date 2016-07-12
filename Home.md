@@ -206,4 +206,4 @@ The confidence of each expression:
 
     struct PersonExpressionsResult {
         pxcI32 confidence;
-    };
+    };  
