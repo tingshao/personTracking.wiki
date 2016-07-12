@@ -17,16 +17,16 @@ https://software.intel.com/sites/landingpage/realsense/camera-sdk/v1.1/documenta
  
 **AREA_UPPER_BODY**  
 Track all joints in the upper body.  
- 
+  
 **AREA_UPPER_BODY_ROUGH**  
 Track four points in the upper body: head, left and right hands, and chest.  
- 
+  
 **AREA_FULL_BODY**  
 Reserved; Track all joints in the full body.    
- 
+  
 **AREA_FULL_BODY_ROUGH**   
 Reserved; Track four points in the full body: head, left and right hands, and chest.   
-
+  
 For each joint, it has a type:  
 https://software.intel.com/sites/landingpage/realsense/camera-sdk/v1.1/documentation/html/index.html?jointtype_personjoints_pxcpersontrackingdata.html   
 
@@ -58,14 +58,15 @@ https://software.intel.com/sites/landingpage/realsense/camera-sdk/v1.1/documenta
 
 ### 2. can also configure maxed tracked person for skeleton joint tracking
 ### 3. each tracked joint point
-`struct SkeletonPoint {
+    
+struct SkeletonPoint {
     JointType     jointType;
     pxcI32        confidenceImage;
     pxcI32        confidenceWorld;
     PXCPoint3DF32 world; //camera coordinate
     PXCPointF32   image;//color image coordinate
 };
-` 
+    
 ### 4. image coordinate, world coordinate
 https://software.intel.com/sites/landingpage/realsense/camera-sdk/v1.1/documentation/html/index.html?doc_essential_coordinate_systems.html</br>
 
