@@ -202,7 +202,8 @@ The person is disgust against something.
 **CONTEMPT**  
 The person is contempt from something.  
   
-The confidence of each expression:
+The confidence of each expression:  
+
     struct PersonExpressionsResult {
         pxcI32 confidence;
     };
