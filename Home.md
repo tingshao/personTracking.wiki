@@ -2,17 +2,17 @@ Welcome to the personTracking wiki!
 
 # Use cases of person tracking with SDK1
 The SDK Person Tracking algorithm tracks the body movement of a person in front of the camera, and provides the following set of information:  
-* Body Movement: Tell where the body is in the camera field of view. 
 * Skeleton Joints: Retrieve the position of joints (and bones) that can be used to animate the body movement.
+* Body Movement: Tell where the body is in the camera field of view. 
 * Face Recognition: Perform face recognition against a database of registered users.
 * Gesture Recognition: Recognize certain body/hand gestures.
 * Expression Detection: Detect a set of facial expressions.
 
 The Person Tracking algorithm works with camera model R200 and SR300 only and is in the Preview quality.
 
-## Skeleton joints
+## 1. Skeleton joints
 Query the skeleton joints of body.
-### 1. could configure which area to track  
+### 1.1 could configure which area to track  
 https://software.intel.com/sites/landingpage/realsense/camera-sdk/v1.1/documentation/html/index.html?skeletonmode_skeletonjointsconfiguration_pxcpersontrackingconfiguration.html
  
 **AREA_UPPER_BODY**  
@@ -56,8 +56,8 @@ https://software.intel.com/sites/landingpage/realsense/camera-sdk/v1.1/documenta
 * JOINT_FOOT_LEFT
 * JOINT_FOOT_RIGHT
 
-### 2. can also configure maxed tracked person for skeleton joint tracking
-### 3. each tracked joint point
+### 1.2 can also configure maxed tracked person for skeleton joint tracking
+### 1.3 each tracked joint point
     
     struct SkeletonPoint {
         JointType     jointType;
@@ -67,7 +67,7 @@ https://software.intel.com/sites/landingpage/realsense/camera-sdk/v1.1/documenta
         PXCPointF32   image;//color image coordinate
     };
     
-### 4. image coordinate, world coordinate  
+### 1.4 image coordinate, world coordinate  
 https://software.intel.com/sites/landingpage/realsense/camera-sdk/v1.1/documentation/html/index.html?doc_essential_coordinate_systems.html  
 
 **image coordinate:**  
@@ -82,11 +82,11 @@ Note: the origin(0,0,0) is at the center of the depth camera. Unit is in meters.
 Depth, color, camera/world coordinate are different, use projection interface to transform between them. The color and depth image coordinate system is:   
 https://software.intel.com/sites/landingpage/realsense/camera-sdk/v1.1/documentation/html/index.html?member_functions_pxcprojection.html  
 
-## body movement
+## 2. body movement
 can track a specific person.  
 Can detect: segmentation, 3d blob image(3d mask image), head pose, orientation,  2d bounding box,  unique id, center of mass.  
  
-### 1. segmentation data:
+### 2.1 segmentation data:
 **2d mask**  
 PXCImage, could get ImageData and associated data buf inside it.  
 The 2D segmentation image mask of the tracked person. The pixel value is 255 for foreground object (the tracked person) and 0 for background.  
@@ -94,7 +94,7 @@ The 2D segmentation image mask of the tracked person. The pixel value is 255 for
 **3d blob image**  
 The 3D image mask of the tracked person. The pixel value is 255 for foreground object (the tracked person) and 0 for background.  
 Result is also PXCImage.  
-### 2. headpos
+### 2.2 headpos
     struct PoseEulerAngles {
         pxcF32 yaw; //rotate based on the uper vector
         pxcF32 pitch; //rotate based on the side to side vector
@@ -106,7 +106,7 @@ roll, pitch, yaw, is counter clockwise rotation based on x, y ,z.
 **question:As in orientation , facing the camera is treated as front, is the x facing the camera?**  
 can be verified according to actual result.  
 
-### 3. orientation
+### 2.3 orientation
 
     struct OrientationInfo {
         PersonOrientation orientation;
@@ -133,26 +133,26 @@ The person is about 90 degree turning to the left.
 **ORIENTATION_REAR**  
 The person is showing his/her back.  
   
-### 4. Bounding box data:
+### 2.4 Bounding box data:
 
     struct BoundingBox2D {
         PXCRectI32 rect; //color image pixel based。
         pxcI32     confidence;
     };
 
-### 5. mass center
+### 2.5 mass center
  
     struct PointCombined {
         PointInfo image;
         PointInfo world;
     };
  
-### 6. user id
+### 2.6 user id
 The unique identifier of the tracked person.   
 This id seems automatically assigned to every tracked person.  
 **Question: What’s the difference of this id and the id in face recognition？**  
 
-## Face recognition
+## 3. Face recognition
 
 There is a database to store the registered person.  
 The database can be exported/imported, so can be switched.  
@@ -161,7 +161,8 @@ Could get the id of the registered person.
 Can register/unregister a person.   
 As sdk said can register multiple poses of a person into the databse, so I guess the same person can be registered multiple times. And the regicognition module would treat different poses correctly.  
 Registered person got a id in the database.  
-## Gesture recognition
+
+## 4. Gesture recognition
 Only support **point gesture**.  
 Can check whether a person is perform pointing gesture.  
 Can get following pointing info:
@@ -173,7 +174,7 @@ Can get following pointing info:
         pxcI32 confidence;
     };
  
-## expression detection
+## 5. expression detection
 Can get the expression of a person with its confidence.  
 Supported expressions:  
 
