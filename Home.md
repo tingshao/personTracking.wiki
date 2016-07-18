@@ -151,6 +151,7 @@ The person is showing his/her back.
 The unique identifier of the tracked person.   
 This id seems automatically assigned to every tracked person.  
 **Question: What’s the difference of this id and the id in face recognition？**  
+they are different ID, each tracked person has an ID, the registered person has an ID in database.
 
 ## 3. Face recognition
 
