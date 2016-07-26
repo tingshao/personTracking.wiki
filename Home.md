@@ -3,6 +3,9 @@ Welcome to the personTracking wiki!
 # Use cases of person tracking with SDK1
 useful person tracking wiki:  
 https://wiki.ith.intel.com/display/rspersontracking/Person+Tracking+Features  
+code:
+https://github.intel.com/Realsense/PersonTracking  
+
 
 The SDK Person Tracking algorithm tracks the body movement of a person in front of the camera, and provides the following set of information:  
 * Skeleton Joints: Retrieve the position of joints (and bones) that can be used to animate the body movement.
